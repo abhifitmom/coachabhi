@@ -364,12 +364,13 @@
       }
     }
 
-    /* Video embed container */
-    .pricing-video-wrap {
-      padding: 0 1.25rem;
-      max-width: var(--max-width);
-      margin: 0 auto;
-    }
+    /* Videos grid & load more */
+    .videos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 960px; margin: 0 auto; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    .video-hidden { display: none; }
+    .load-more-btn { display: block; margin: 2rem auto 0; padding: 0.875rem 2.5rem; background: #FF6835; color: #fff; border: none; border-radius: 50px; font-size: 1rem; font-family: 'DM Sans', sans-serif; cursor: pointer; }
+    @media (max-width: 767px) { .videos-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -665,13 +666,44 @@
       </div>
     </section>
 
-    <!-- Fathom Video Embed -->
-    <div class="pricing-video-wrap">
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;max-width:900px;margin:3rem auto;">
-        <iframe src="https://fathom.video/embed/JHfnQhRkdDRyNsyWNRdxUWjAY2yBp3vx?autoplay=0" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+    <!-- ── COACHING SESSIONS VIDEOS ── -->
+    <section style="max-width: 960px; margin: 4rem auto; padding: 0 1.25rem;">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2.25rem); font-weight: 700; color: var(--color-ink); margin-bottom: 0.5rem; line-height: 1.2;">Sneak Peek of Exclusive 1-on-1 Coaching Sessions</h2>
+        <p style="font-size: 1rem; color: var(--color-ink-secondary);">See real coaching sessions before you commit</p>
       </div>
-    </div>
+
+      <div class="videos-grid">
+        <div class="video-wrap">
+          <iframe src="https://fathom.video/embed/8mFPKSt_wnpSGxs_41-T8yMtcYxisegH?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+        <div class="video-wrap">
+          <iframe src="https://fathom.video/embed/xYsMUnRsoNHXLnuk4xgScBnVe1oG_Rg4?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+        <div class="video-wrap">
+          <iframe src="https://fathom.video/embed/SZmNBrG4EXB6Ks2rhjMs-sL6yCeVZSzz?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+        <div class="video-wrap video-hidden">
+          <iframe src="https://fathom.video/embed/doAvYnYwFaK7GYbBvQgNcTzYxP5wSk3p?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+        <div class="video-wrap video-hidden">
+          <iframe src="https://fathom.video/embed/YxG9RmTdvsKQ8K85CScXuQ-YixPaABjW?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+        <div class="video-wrap video-hidden">
+          <iframe src="https://fathom.video/embed/JHfnQhRkdDRyNsyWNRdxUWjAY2yBp3vx?autoplay=0" scrolling="no" allowfullscreen allow="encrypted-media *; fullscreen *;"></iframe>
+        </div>
+      </div>
+
+      <button id="loadMoreBtn" class="load-more-btn">Load More →</button>
+    </section>
 
   </div>
+
+  <script>
+  document.getElementById('loadMoreBtn').addEventListener('click', function() {
+    document.querySelectorAll('.video-hidden').forEach(el => el.classList.remove('video-hidden'));
+    this.style.display = 'none';
+  });
+  </script>
 </body>
 </html>

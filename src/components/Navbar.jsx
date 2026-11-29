@@ -52,9 +52,6 @@ const Navbar = ({ announcementHeight = 40 }) => {
 
           {/* Desktop Right Actions */}
           <div className="navbar__actions">
-            <Link to="/mothers-program" className="navbar__pill-btn">
-              FITMOM Program <ArrowUpRight size={14} />
-            </Link>
             <a href={siteConfig.enrollLink} className="navbar__enrol-btn">
               Enrol Now
             </a>
@@ -119,13 +116,6 @@ const Navbar = ({ announcementHeight = 40 }) => {
 
         {/* Mobile CTAs */}
         <div className="mobile-menu__ctas">
-          <Link
-            to="/mothers-program"
-            className="mobile-menu__pill-btn"
-            onClick={() => setIsMenuOpen(false)}
-          >
-            Mothers Program <ArrowUpRight size={14} />
-          </Link>
           <a
             href={siteConfig.enrollLink}
             className="mobile-menu__enrol-btn"

@@ -1,8 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Check, ArrowRight, MessageCircle } from 'lucide-react';
 import { pricingData, siteConfig } from '../data/siteData';
 import '../styles/Pricing.css';
+
+const coachingVideos = [
+  'https://fathom.video/embed/8mFPKSt_wnpSGxs_41-T8yMtcYxisegH?autoplay=0',
+  'https://fathom.video/embed/xYsMUnRsoNHXLnuk4xgScBnVe1oG_Rg4?autoplay=0',
+  'https://fathom.video/embed/SZmNBrG4EXB6Ks2rhjMs-sL6yCeVZSzz?autoplay=0',
+  'https://fathom.video/embed/doAvYnYwFaK7GYbBvQgNcTzYxP5wSk3p?autoplay=0',
+  'https://fathom.video/embed/YxG9RmTdvsKQ8K85CScXuQ-YixPaABjW?autoplay=0',
+  'https://fathom.video/embed/JHfnQhRkdDRyNsyWNRdxUWjAY2yBp3vx?autoplay=0',
+];
 
 const PricingCard = ({ plan, type }) => (
   <div className={`pricing-card ${plan.popular ? 'pricing-card--popular' : ''}`}>
@@ -41,6 +50,8 @@ const PricingCard = ({ plan, type }) => (
 );
 
 const Pricing = () => {
+  const [showAllVideos, setShowAllVideos] = useState(false);
+
   return (
     <div className="pricing-page">
 
@@ -113,18 +124,43 @@ const Pricing = () => {
       {/* Divider */}
       <div className="pricing-divider" />
 
-      <div style={{maxWidth: '900px', margin: '4rem auto', padding: '0 1.5rem'}}>
-        <h2 style={{fontFamily: 'var(--font-serif)', fontSize: '2rem', textAlign: 'center', marginBottom: '1.5rem', color: 'var(--dark)'}}>See Coach Abhi in Action</h2>
-        <div style={{position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '12px'}}>
-          <iframe
-            src="https://fathom.video/embed/JHfnQhRkdDRyNsyWNRdxUWjAY2yBp3vx?autoplay=0"
-            style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none'}}
-            scrolling="no"
-            allowFullScreen
-            allow="encrypted-media *; fullscreen *;"
-          />
+      {/* ── COACHING SESSIONS VIDEOS ── */}
+      <section className="pricing-videos-section">
+        <div className="pricing-videos-header">
+          <h2 className="pricing-videos-title">Sneak Peek of Exclusive 1-on-1 Coaching Sessions</h2>
+          <p className="pricing-videos-sub">See real coaching sessions before you commit</p>
         </div>
-      </div>
+
+        <div className="pricing-videos-grid">
+          {coachingVideos.map((url, idx) => (
+            <div
+              key={idx}
+              className="pricing-video-card"
+              style={{ display: idx < 3 || showAllVideos ? 'block' : 'none' }}
+            >
+              <iframe
+                src={url}
+                scrolling="no"
+                allowFullScreen
+                allow="encrypted-media *; fullscreen *;"
+                title={`Coaching Session ${idx + 1}`}
+              />
+            </div>
+          ))}
+        </div>
+
+        {!showAllVideos && (
+          <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
+            <button
+              type="button"
+              onClick={() => setShowAllVideos(true)}
+              className="pricing-videos-load-more"
+            >
+              Load More →
+            </button>
+          </div>
+        )}
+      </section>
 
       {/* ── TRIAL SESSION ── */}
       <div className="pricing-trial">
