@@ -10,12 +10,19 @@ import Enroll from './pages/Enroll';
 import Payment from './pages/Payment';
 import Success from './pages/Success';
 
-// Scroll to top on route change
+// Scroll to top or hash target on route change
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const el = document.querySelector(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 

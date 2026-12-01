@@ -5,8 +5,15 @@ import StatNumber from './StatNumber';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import '../styles/Hero.css';
 
-const Hero = ({ onEnrol }) => {
+const Hero = () => {
   const [ref, visible] = useScrollAnimation({ threshold: 0.1 });
+
+  const scrollToPrograms = () => {
+    const el = document.getElementById('programs');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <section className="hero-section" id="home">
@@ -30,7 +37,7 @@ const Hero = ({ onEnrol }) => {
           </div>
 
           <div className="hero__cta-group">
-            <button onClick={onEnrol} className="btn btn-primary">
+            <button type="button" onClick={scrollToPrograms} className="btn btn-primary">
               {heroData.ctaPrimary} <ArrowRight size={18} />
             </button>
             <a

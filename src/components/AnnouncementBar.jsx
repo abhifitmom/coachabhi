@@ -10,7 +10,18 @@ const AnnouncementBar = ({ isVisible, onDismiss }) => {
     <div className="announcement-bar">
       <span className="announcement-bar__content">
         {siteConfig.announcementBar}{' '}
-        <a href={siteConfig.enrollLink}>Book Now →</a>
+        <a
+          href={`/${siteConfig.enrollLink}`}
+          onClick={(e) => {
+            const el = document.getElementById('programs');
+            if (el) {
+              e.preventDefault();
+              el.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}
+        >
+          Book Now →
+        </a>
       </span>
 
       <button

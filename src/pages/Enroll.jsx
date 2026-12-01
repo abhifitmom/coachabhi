@@ -25,6 +25,8 @@ const Enroll = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const defaultProgId = searchParams.get('program') || '3-months';
+  const isSnehaFlow = searchParams.get('coach') === 'sneha';
+  const coachName = isSnehaFlow ? 'Coach Sneha' : 'Coach Abhi';
 
   const [selectedProgram, setSelectedProgram] = useState(
     programOptions.find(p => p.id === defaultProgId) || programOptions[1]
@@ -82,6 +84,7 @@ const Enroll = () => {
       amount: selectedProgram.amount,
       price: selectedProgram.price,
       batch: form.batch,
+      coach: isSnehaFlow ? 'sneha' : 'abhi',
       createdAt: new Date().toISOString(),
     };
 
@@ -95,8 +98,8 @@ const Enroll = () => {
         
         {/* Top Back Link */}
         <div className="enroll-back">
-          <Link to="/" className="enroll-back__link">
-            <ArrowLeft size={16} /> Back to Home
+          <Link to={isSnehaFlow ? "/group-classes" : "/"} className="enroll-back__link">
+            <ArrowLeft size={16} /> {isSnehaFlow ? "Back to Group Classes" : "Back to Home"}
           </Link>
         </div>
 
@@ -105,7 +108,7 @@ const Enroll = () => {
           <span className="section-eyebrow">STEP 1 OF 2</span>
           <h1 className="enroll-header__title">Student Registration</h1>
           <p className="enroll-header__sub">
-            Fill in your details below to reserve your slot with Coach Abhi.
+            Fill in your details below to reserve your slot with {coachName}.
           </p>
         </div>
 
@@ -233,7 +236,7 @@ const Enroll = () => {
               </div>
 
               <ul className="enroll-summary__features">
-                <li><CheckCircle2 size={15} color="#FF6835" /> Personal 1:1 guidance with Coach Abhi</li>
+                <li><CheckCircle2 size={15} color="#FF6835" /> Personal guidance with {coachName}</li>
                 <li><CheckCircle2 size={15} color="#FF6835" /> Custom Indian Diet & Home Workouts</li>
                 <li><CheckCircle2 size={15} color="#FF6835" /> DR Healing & Core Restoration</li>
                 <li><CheckCircle2 size={15} color="#FF6835" /> Daily WhatsApp Support</li>

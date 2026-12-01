@@ -115,7 +115,7 @@ Date & Time: ${dateString} at ${timeString}
 
         {/* Back Link */}
         <div className="payment-back">
-          <Link to="/enroll" className="payment-back__link">
+          <Link to={enrollData?.coach === 'sneha' ? "/enroll?program=group-classes&coach=sneha" : "/enroll"} className="payment-back__link">
             <ArrowLeft size={16} /> Back to Registration
           </Link>
         </div>
@@ -266,7 +266,7 @@ Date & Time: ${dateString} at ${timeString}
               <div className="payment-utr-instructions">
                 <ShieldCheck size={16} color="#FF6835" />
                 <span>
-                  Clicking confirm will automatically format your receipt and launch WhatsApp to send screenshot directly to Coach Abhi.
+                  Clicking confirm will automatically format your receipt and launch WhatsApp to send screenshot directly to {enrollData?.coach === 'sneha' ? 'Coach Sneha' : 'Coach Abhi'}.
                 </span>
               </div>
             </form>

@@ -34,7 +34,7 @@ const Success = () => {
 
         <h1 className="success-title">Enrollment Submitted!</h1>
         <p className="success-sub">
-          Thank you for registering with Coach Abhi. Your payment reference has been recorded.
+          Thank you for registering with {successData?.coach === 'sneha' ? 'Coach Sneha' : 'Coach Abhi'}. Your payment reference has been recorded.
         </p>
 
         {successData && (
@@ -83,7 +83,7 @@ const Success = () => {
             <div className="success-instruction">
               <ShieldCheck size={18} color="#FF6835" />
               <span>
-                Please send your payment screenshot on WhatsApp so Coach Abhi can confirm your batch slot & share your custom diet plan.
+                Please send your payment screenshot on WhatsApp so {successData?.coach === 'sneha' ? 'Coach Sneha' : 'Coach Abhi'} can confirm your batch slot & share your custom diet plan.
               </span>
             </div>
           </div>

@@ -14,19 +14,11 @@ import HowItWorks from '../components/HowItWorks';
 import FinalCTA from '../components/FinalCTA';
 import Footer from '../components/Footer';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
-import EnrolModal from '../components/EnrolModal';
 
 const Home = () => {
   const [showAnnouncement, setShowAnnouncement] = useState(true);
-  const [isEnrolOpen, setIsEnrolOpen] = useState(false);
-  const [defaultProgram, setDefaultProgram] = useState(2);
 
   const announcementHeight = showAnnouncement ? 40 : 0;
-
-  const openEnrol = (programId = 2) => {
-    setDefaultProgram(programId);
-    setIsEnrolOpen(true);
-  };
 
   return (
     <div className="home-page">
@@ -39,11 +31,11 @@ const Home = () => {
       <Navbar announcementHeight={announcementHeight} />
 
       <main style={{ marginTop: `${announcementHeight + 68}px` }}>
-        <Hero onEnrol={() => openEnrol(2)} />
+        <Hero />
         <MemberFaces />
         <Founder />
         <Certifications />
-        <Programs onEnrol={openEnrol} />
+        <Programs />
         <Specialisations />
         <Testimonials />
         <FAQ />
@@ -54,12 +46,6 @@ const Home = () => {
 
       <Footer />
       <FloatingWhatsApp />
-
-      <EnrolModal
-        isOpen={isEnrolOpen}
-        onClose={() => setIsEnrolOpen(false)}
-        defaultProgramId={defaultProgram}
-      />
 
     </div>
   );

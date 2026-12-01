@@ -20,6 +20,15 @@ const Navbar = ({ announcementHeight = 40 }) => {
     return () => { document.body.style.overflow = ''; };
   }, [isMenuOpen]);
 
+  const handleEnrolClick = (e, closeMenu = false) => {
+    if (closeMenu) setIsMenuOpen(false);
+    const el = document.getElementById('programs');
+    if (el) {
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <>
       <nav
@@ -52,7 +61,11 @@ const Navbar = ({ announcementHeight = 40 }) => {
 
           {/* Desktop Right Actions */}
           <div className="navbar__actions">
-            <a href={siteConfig.enrollLink} className="navbar__enrol-btn">
+            <a
+              href={`/${siteConfig.enrollLink}`}
+              className="navbar__enrol-btn"
+              onClick={(e) => handleEnrolClick(e, false)}
+            >
               Enrol Now
             </a>
           </div>
@@ -117,9 +130,9 @@ const Navbar = ({ announcementHeight = 40 }) => {
         {/* Mobile CTAs */}
         <div className="mobile-menu__ctas">
           <a
-            href={siteConfig.enrollLink}
+            href={`/${siteConfig.enrollLink}`}
             className="mobile-menu__enrol-btn"
-            onClick={() => setIsMenuOpen(false)}
+            onClick={(e) => handleEnrolClick(e, true)}
           >
             Enrol Now
           </a>

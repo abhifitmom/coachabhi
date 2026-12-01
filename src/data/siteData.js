@@ -6,7 +6,7 @@ export const siteConfig = {
   email: "abhishek.munian@gmail.com",
   phone: "+91 98334 22053",
   location: "Mumbai, Maharashtra",
-  enrollLink: "#contact",
+  enrollLink: "#programs",
   announcementBar: "New 90-Day Batch Starting Soon — Limited Spots Available ·",
   copyright: "© 2026 Abhi Strength Coach. All rights reserved.",
 };
@@ -394,14 +394,9 @@ export const communityData = {
 };
 
 export const ctaData = {
-  headline: "Start Your 90-Day Transformation",
-  desc: "Join 6000+ mothers who reclaimed their strength. 90-day personalised coaching program.",
-  price: "₹16,500",
-  duration: "for 3 months",
-  ctaPrimary: "Enrol Now — Pay Securely",
-  securityNote: "Secure payment · EMI available · 7-day refund guarantee",
-  whatsappCta: "Talk to Abhi on WhatsApp",
-  batchNote: "New batch starting soon — spots filling fast",
+  headline: "Ready to Feel Like Yourself Again?",
+  desc: "Book a free call. We will listen first.",
+  ctaPrimary: "Book My Free Call",
 };
 
 export const groupClassesData = {
