@@ -115,7 +115,7 @@ Date & Time: ${dateString} at ${timeString}
 
         {/* Back Link */}
         <div className="payment-back">
-          <Link to={enrollData?.coach === 'sneha' ? "/enroll?program=group-classes&coach=sneha" : "/enroll"} className="payment-back__link">
+          <Link to={enrollData?.coach === 'sneha' ? `/enroll?program=${enrollData?.programId || 'group-classes'}&coach=sneha` : "/enroll"} className="payment-back__link">
             <ArrowLeft size={16} /> Back to Registration
           </Link>
         </div>

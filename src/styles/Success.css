@@ -170,3 +170,397 @@
   border-color: var(--color-brand);
   color: var(--color-brand);
 }
+
+
+/* ============================================================
+   COACH SNEHA 5-DAY RESET CONFIRMATION PAGE (.sn-suc-*)
+   ============================================================ */
+
+.sn-suc-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF3EC 0%, #FFF8F3 260px);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  padding: 2.5rem 1.25rem 6.5rem;
+}
+
+.sn-suc-container {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sn-suc-top-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #D1FAE5;
+  box-shadow: 0 10px 28px -12px rgba(22, 163, 74, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.1rem;
+}
+
+.sn-suc-pill-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.sn-suc-congrats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #DCFCE7;
+  color: #15803D;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sn-suc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin: 0 0 0.85rem;
+}
+
+.sn-suc-title--accent {
+  color: var(--color-brand);
+}
+
+.sn-suc-sub {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+  margin: 0 0 1.75rem;
+}
+
+/* Info Stack */
+.sn-suc-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: left;
+  margin-bottom: 1.75rem;
+}
+
+.sn-suc-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  background: #FFFFFF;
+  border: 1px solid #FCDFD3;
+  border-radius: 16px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: 0 10px 26px -20px rgba(229, 82, 26, 0.25);
+}
+
+.sn-suc-info-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--color-brand-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sn-suc-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sn-suc-info-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.sn-suc-info-val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.sn-suc-info-note {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+/* Green IMPORTANT Community Card */
+.sn-suc-wa-card {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  padding: 2rem 1.45rem;
+  text-align: center;
+  box-shadow: 0 24px 54px -22px rgba(5, 150, 105, 0.55);
+  margin-bottom: 2.75rem;
+}
+
+.sn-suc-wa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sn-suc-wa-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 1rem 0 0.75rem;
+}
+
+.sn-suc-wa-copy {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 1.45rem;
+}
+
+.sn-suc-wa-btn {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #047857;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.sn-suc-wa-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sn-suc-wa-foot {
+  margin: 0.75rem 0 0;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* What You'll Receive Inside */
+.sn-suc-receive {
+  margin-bottom: 2.25rem;
+}
+
+.sn-suc-receive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-brand-muted);
+  color: var(--color-brand-dark);
+  border: 1px solid #FCDFD3;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sn-suc-receive-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+.sn-suc-receive-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-ink);
+  margin: 0 0 1.35rem;
+}
+
+.sn-suc-receive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.sn-suc-receive-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: #FFFFFF;
+  border: 1px solid #FCDFD3;
+  border-radius: 16px;
+  padding: 1.15rem;
+  box-shadow: 0 10px 26px -22px rgba(229, 82, 26, 0.22);
+}
+
+.sn-suc-receive-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--color-brand-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sn-suc-receive-card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 0.25rem;
+}
+
+.sn-suc-receive-card-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+
+/* Compact Receipt Summary */
+.sn-suc-receipt {
+  background: #FFFFFF;
+  border: 1px solid #FCDFD3;
+  border-radius: 16px;
+  padding: 1.15rem;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.sn-suc-receipt__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #FCE8DF;
+}
+
+.sn-suc-receipt__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.sn-suc-receipt__grid div span {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.sn-suc-receipt__grid div strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-ink);
+  margin-top: 0.15rem;
+  word-break: break-word;
+}
+
+.sn-suc-receipt__price {
+  color: var(--color-brand) !important;
+  font-family: var(--font-mono);
+}
+
+.sn-suc-home-wrap {
+  margin-top: 0.75rem;
+}
+
+.sn-suc-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  text-decoration: none;
+}
+
+.sn-suc-home-link:hover {
+  color: var(--color-brand);
+}
+
+/* Bottom Sticky Green WhatsApp Community Bar */
+.sn-suc-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #D1FAE5;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+}
+
+.sn-suc-sticky__inner {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.sn-suc-sticky__btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  box-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.sn-suc-sticky__btn:hover {
+  transform: translateY(-2px);
+}
