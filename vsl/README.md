@@ -29,7 +29,8 @@ Because [`vsl/index.html`](./index.html) is static HTML (no build step), you can
 
 | File | Description |
 | --- | --- |
-| [`vsl/index.html`](./index.html) | Complete standalone landing page (~10,808 lines, ~322 KB) containing static HTML, inline CSS, custom interactive JS (carousel, video grid, FAQ accordion, sticky dock, booking form), and Google Fonts/Cloudinary assets. Currently has **no `<title>` tag** in `<head>`. |
+| [`vsl/index.html`](./index.html) | Complete standalone landing page containing static HTML, inline CSS, custom interactive JS (11-step `fm-` lead modal, UTM tracking, carousel, video grid, FAQ accordion, sticky dock), and Google Fonts/Cloudinary assets. Currently has **no `<title>` tag** in `<head>`. |
+| [`vsl/config.js`](./config.js) | Runtime configuration (`window.FM_CONFIG`) holding `MAIN_SITE_URL` and `LEAD_WEBHOOK_URL`, loaded via `<script src="config.js"></script>` before the VSL form script. |
 | [`vsl/favicon.svg`](./favicon.svg) | SVG favicon loaded by `<link rel="icon" type="image/svg+xml" href="./favicon.svg">` inside `vsl/index.html`. |
 
 ---
@@ -75,13 +76,31 @@ Top-level sections and custom blocks inside `vsl/index.html`, in exact DOM order
 
 ---
 
-## Booking Form & Cleanup Audit
+## Lead Capture Form, `vsl/config.js` & Redirect Logic
 
-### Booking Form (`#order-form-nhdCej6ZyD`)
-- **Element ID:** `#order-form-nhdCej6ZyD` (~line 3442), collecting `Full Name`, `Email`, and `Phone`, with a static `Book Your Free Call` (`.order-form__cta`) button.
-- **Current Behavior (Disabled Redirect / Submit):**
-  The inline script in `#custom-code-S9AJm2Z6a0` injects `.hn-of-ribbon` ("Limited Slots / Filling Fast") + `.hn-of-next` note into `.order-form__surface` immediately on load and attaches **capturing** event listeners (`addEventListener('click', ..., true)` on `.order-form__cta` and `addEventListener('submit', ..., true)` on `#order-form-nhdCej6ZyD`) calling `e.preventDefault()` and `e.stopImmediatePropagation()`. **Result:** Clicking `Book Your Free Call` stays on the page and does nothing (no form submission, no payment, no redirect).
-- **Leftover UI copy to note:** The injected `.hn-of-next` box (~line 3418) displays `"After completing your payment, you’ll be redirected to our booking calendar..."`, while FAQ Q12 states `"We message you on WhatsApp within 24 hours."`
+### Config (`vsl/config.js`)
+Edit [`vsl/config.js`](./config.js) to update links without touching `vsl/index.html`:
+```js
+window.FM_CONFIG = {
+  MAIN_SITE_URL: 'https://coachabhi.vercel.app',
+  LEAD_WEBHOOK_URL: '',
+};
+```
+- **`MAIN_SITE_URL`**: Base domain of the main React website used for thank-you redirects.
+- **`LEAD_WEBHOOK_URL`**: Optional webhook endpoint (skipped automatically when empty; never blocks redirect if unset or failing).
+
+### 11-Step Lead Modal (`fm-` CSS & Vanilla JS)
+- **Triggers:** Clicking any main CTA (`.hn-apply-btn`, `.hn-proof-apply-btn`, `.hn-video-apply-btn`, `.hn-risk-glass .apply`, `.hn-faq-section .apply`, sticky mobile `#hn-booking-dock .hn-dock-button`, or the inline `#order-form-nhdCej6ZyD .order-form__cta` button / form submit) opens the `#fm-lead-backdrop` 11-step modal.
+- **Styling:** Prefixed exclusively with `fm-` classes matching `#ff4d00` orange + `#141414` dark + `Poppins` font, full-screen on mobile (`<768px`) and centered modal on desktop.
+- **UTM Capture:** Stores `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` in `sessionStorage` on page load (preserving existing session values) with `"direct"` fallback.
+- **Submit & Redirect Logic:**
+  - Qualification rule: `qualified = (stage !== 'Under 6 weeks') && (invest !== 'Not right now')`.
+  - Posts payload (`source: 'VSL page'`, `qualified: 'Yes'|'No'`, `utm`, `submittedAt`, `pageUrl`, plus all 11 answers) to `LEAD_WEBHOOK_URL` using `fetch(..., { mode: 'no-cors' })` if configured.
+  - Calls guarded `window.fbq && window.fbq('track', 'Lead')`.
+  - Redirects with query params (`name`, `email`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`):
+    - `stage === 'Under 6 weeks'` → `{MAIN_SITE_URL}/thank-you-guide?reason=wait&name=...`
+    - `qualified` → `{MAIN_SITE_URL}/thank-you-call?name=...`
+    - Otherwise → `{MAIN_SITE_URL}/thank-you-guide?name=...`
 
 ### External Dependencies & Cleanup Audit (`vsl/index.html`)
 All LeadConnectorHQ / GoHighLevel runtime scripts, `window.__NUXT__` / `__NUXT_DATA__` payloads, serialized Meta Pixel (`2486273608450110`), Wistia player/swatch embeds (`bbjsq92bts`), and `"Healthy Nation"` / `healthynation.global` template references have been **removed** (the `hn-` / `hn` CSS class and ID names were intentionally kept to preserve layout styling):
@@ -100,9 +119,10 @@ All LeadConnectorHQ / GoHighLevel runtime scripts, `window.__NUXT__` / `__NUXT_D
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| Lead form with qualification | `not started` | `#order-form-nhdCej6ZyD` displays inputs + `Book Your Free Call` button and blocks click/submit (`preventDefault` + `stopImmediatePropagation`) |
-| Google Sheet integration | `not started` | No spreadsheet / Apps Script endpoint wired in `vsl/index.html` |
-| Telegram alerts | `not started` | Not implemented |
-| UTM tracking | `not started` | Not implemented |
-| Meta Pixel setup | `not started` | No pixel installed yet; ready to add Coach Abhi's Meta Pixel ID once confirmed with Eya |
+| 11-step lead form with qualification | `done` | Built with `fm-` modal classes, validation, and all CTA triggers wired |
+| UTM tracking | `done` | Captures `utm_*` in `sessionStorage` and passes UTMs cleanly on redirect (`"direct"` fallback) |
+| Redirect to main site thank-you pages | `done` | Redirects via `window.FM_CONFIG.MAIN_SITE_URL` + query params |
+| Google Sheet / webhook integration | `not started (ready via config.js)` | Set `LEAD_WEBHOOK_URL` in [`vsl/config.js`](./config.js) when webhook endpoint is ready |
+| Telegram alerts | `not started` | Handled downstream of `LEAD_WEBHOOK_URL` |
+| Meta Pixel setup | `not started (guarded hook ready)` | `window.fbq && window.fbq('track', 'Lead')` triggers on submit; no pixel snippet installed yet |
 | Embed final VSL video | `not started` | Hero `.hn-vsl-video` currently displays the `"Video coming soon"` placeholder |

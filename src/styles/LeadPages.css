@@ -1,0 +1,230 @@
+.lp-page {
+  min-height: 100vh;
+  background: var(--color-surface-warm, #fff8f3);
+  color: var(--color-ink, #1a1a1a);
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-main {
+  flex: 1;
+  padding: 7.5rem 1.25rem 4rem;
+}
+
+.lp-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.lp-container--narrow {
+  max-width: 600px;
+}
+
+.lp-card {
+  background: #ffffff;
+  border: 1px solid #efe3da;
+  border-radius: 1.25rem;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 12px 36px rgba(26, 26, 26, 0.06);
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brand, #ff6835);
+  background: var(--color-brand-muted, #fff0e8);
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.lp-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--color-ink, #1a1a1a);
+  margin: 0 0 0.9rem;
+}
+
+.lp-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-ink-secondary, #4a4a4a);
+  margin: 0 0 1.5rem;
+}
+
+.lp-notice {
+  background: #fff4ec;
+  border-left: 4px solid var(--color-brand, #ff6835);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--color-ink, #1a1a1a);
+  margin-bottom: 1.75rem;
+}
+
+.lp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.lp-btn {
+  min-height: 48px;
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+}
+
+.lp-btn--primary {
+  background: var(--color-brand, #ff6835);
+  color: #ffffff;
+}
+
+.lp-btn--primary:hover {
+  background: var(--color-brand-dark, #e5521a);
+}
+
+.lp-btn--secondary {
+  background: #ffffff;
+  color: var(--color-ink, #1a1a1a);
+  border: 1.5px solid #dfd3ca;
+}
+
+.lp-btn--secondary:hover {
+  border-color: var(--color-brand, #ff6835);
+  color: var(--color-brand, #ff6835);
+}
+
+.lp-calendly-wrap {
+  width: 100%;
+  min-height: 680px;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #efe3da;
+  background: #ffffff;
+  margin-top: 1.25rem;
+}
+
+.lp-calendly-note {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-ink-secondary, #4a4a4a);
+}
+
+.lp-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink, #1a1a1a);
+}
+
+.lp-benefit__icon {
+  color: var(--color-brand, #ff6835);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.lp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.lp-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink, #1a1a1a);
+}
+
+.lp-input,
+.lp-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font-size: 16px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  color: var(--color-ink, #1a1a1a);
+  background: #ffffff;
+  border: 1.5px solid #dfd3ca;
+  border-radius: 0.75rem;
+  outline: none;
+}
+
+.lp-input:focus,
+.lp-select:focus {
+  border-color: var(--color-brand, #ff6835);
+  box-shadow: 0 0 0 3px rgba(255, 104, 53, 0.15);
+}
+
+.lp-phone-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 0.65rem;
+}
+
+.lp-error {
+  color: #c53030;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 0.25rem 0 0;
+}
+
+.lp-assessment-box {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #efe3da;
+}
+
+@media (max-width: 640px) {
+  .lp-main {
+    padding: 6.25rem 1rem 3rem;
+  }
+
+  .lp-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .lp-actions .lp-btn {
+    width: 100%;
+  }
+}

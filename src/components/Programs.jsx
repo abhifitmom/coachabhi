@@ -2,54 +2,58 @@ import React, { useState } from 'react';
 import { Check, MessageCircle, ArrowRight } from 'lucide-react';
 import { pricingData, groupClassesData, siteConfig } from '../data/siteData';
 import useScrollAnimation from '../hooks/useScrollAnimation';
+import { useLeadForm } from './LeadForm';
 import '../styles/Programs.css';
 
-const ProgramCard = ({ plan, categoryTitle }) => (
-  <div className={`program-duration-card ${plan.popular ? 'program-duration-card--popular' : ''}`}>
-    {plan.popular && (
-      <div className="program-duration-card__popular-badge">
-        Most Popular
-      </div>
-    )}
+const ProgramCard = ({ plan, categoryTitle }) => {
+  const { openLeadForm } = useLeadForm();
 
-    <div className="program-duration-card__duration">{plan.duration}</div>
-
-    {plan.sessions && (
-      <div className="program-duration-card__sessions">{plan.sessions}</div>
-    )}
-
-    <div className="program-duration-card__price-wrap" style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginBottom: '1rem' }}>
-      {plan.originalPrice && plan.originalPrice !== plan.price && (
-        <span className="pricing-card__original" style={{ textDecoration: 'line-through', opacity: 0.6, fontSize: '0.9rem' }}>
-          {plan.originalPrice}
-        </span>
+  return (
+    <div className={`program-duration-card ${plan.popular ? 'program-duration-card--popular' : ''}`}>
+      {plan.popular && (
+        <div className="program-duration-card__popular-badge">
+          Most Popular
+        </div>
       )}
-      <div className="program-duration-card__price" style={{ margin: 0 }}>{plan.price}</div>
+
+      <div className="program-duration-card__duration">{plan.duration}</div>
+
+      {plan.sessions && (
+        <div className="program-duration-card__sessions">{plan.sessions}</div>
+      )}
+
+      <div className="program-duration-card__price-wrap" style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', marginBottom: '1rem' }}>
+        {plan.originalPrice && plan.originalPrice !== plan.price && (
+          <span className="pricing-card__original" style={{ textDecoration: 'line-through', opacity: 0.6, fontSize: '0.9rem' }}>
+            {plan.originalPrice}
+          </span>
+        )}
+        <div className="program-duration-card__price" style={{ margin: 0 }}>{plan.price}</div>
+      </div>
+
+      {/* Features */}
+      {plan.features && (
+        <ul className="program-duration-card__features">
+          {plan.features.map((feature, i) => (
+            <li key={i} className="program-duration-card__feature">
+              <Check size={13} className="program-duration-card__check" />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* CTA */}
+      <button
+        type="button"
+        onClick={() => openLeadForm(`Program - ${categoryTitle} ${plan.duration}`)}
+        className={`program-duration-card__cta ${plan.popular ? 'program-duration-card__cta--popular' : ''}`}
+      >
+        Enrol Now <ArrowRight size={15} />
+      </button>
     </div>
-
-    {/* Features */}
-    {plan.features && (
-      <ul className="program-duration-card__features">
-        {plan.features.map((feature, i) => (
-          <li key={i} className="program-duration-card__feature">
-            <Check size={13} className="program-duration-card__check" />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-    )}
-
-    {/* CTA */}
-    <a
-      href={`${siteConfig.whatsapp}?text=Hi Abhi! I'm interested in the ${categoryTitle} - ${plan.duration} plan (${plan.price}). Can you share more details?`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`program-duration-card__cta ${plan.popular ? 'program-duration-card__cta--popular' : ''}`}
-    >
-      Enrol Now <ArrowRight size={15} />
-    </a>
-  </div>
-);
+  );
+};
 
 const Programs = () => {
   const [activeTab, setActiveTab] = useState('all');

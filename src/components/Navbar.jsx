@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig, navLinks } from '../data/siteData';
 import { Link } from 'react-router-dom';
+import { useLeadForm } from './LeadForm';
 import '../styles/Navbar.css';
 
 const Navbar = ({ announcementHeight = 40 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { openLeadForm } = useLeadForm();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -21,12 +23,9 @@ const Navbar = ({ announcementHeight = 40 }) => {
   }, [isMenuOpen]);
 
   const handleEnrolClick = (e, closeMenu = false) => {
+    e.preventDefault();
     if (closeMenu) setIsMenuOpen(false);
-    const el = document.getElementById('programs');
-    if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    openLeadForm('Navbar Enrol CTA');
   };
 
   return (

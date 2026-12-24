@@ -1,11 +1,13 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ctaData, siteConfig } from '../data/siteData';
+import { ctaData } from '../data/siteData';
 import useScrollAnimation from '../hooks/useScrollAnimation';
+import { useLeadForm } from './LeadForm';
 import '../styles/FinalCTA.css';
 
 const FinalCTA = () => {
   const [ref, visible] = useScrollAnimation({ threshold: 0.2 });
+  const { openLeadForm } = useLeadForm();
 
   return (
     <section className="fcta-section" id="contact">
@@ -15,15 +17,14 @@ const FinalCTA = () => {
           <h2 className="fcta-title">{ctaData.headline}</h2>
           <p className="fcta-desc">{ctaData.desc}</p>
 
-          <a
-            href={siteConfig.whatsapp}
+          <button
+            type="button"
+            onClick={() => openLeadForm('Final CTA Band')}
             className="fcta-enrol-btn"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             {ctaData.ctaPrimary}
             <ArrowRight size={18} />
-          </a>
+          </button>
 
         </div>
       </div>

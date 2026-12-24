@@ -72,12 +72,18 @@ npm run preview
 │   ├── favicon.svg             # Favicon copy
 │   └── vercel.json             # Rewrite rule for standalone deployment
 ├── vsl/                        # Standalone VSL static page (separate Vercel project)
-│   ├── index.html              # Static HTML page exported from LeadConnector/GHL
+│   ├── index.html              # Static HTML page + 11-step fm- lead modal & UTM script
+│   ├── config.js               # VSL runtime links (window.FM_CONFIG)
 │   ├── favicon.svg             # Favicon copy
 │   └── README.md               # VSL onboarding documentation
 └── src/
     ├── main.jsx                # React root entry
-    ├── App.jsx                 # BrowserRouter and route definitions
+    ├── App.jsx                 # BrowserRouter, LeadFormProvider, UTM capture, and routes
+    ├── config/
+    │   └── leadConfig.js       # Central env-backed URLs & webhook config
+    ├── lib/
+    │   ├── utm.js              # sessionStorage UTM capture & getUtm() ("direct" fallback)
+    │   └── submitLead.js       # Lead qualification, webhook POST, and redirect route logic
     ├── assets/
     │   └── logo.png            # Local brand logo image asset
     ├── data/
@@ -88,8 +94,9 @@ npm run preview
     │   └── useStatAnimation.js   # Stat number animation helper
     ├── components/
     │   ├── AnnouncementBar.jsx # Top dismissible promo strip on Home
-    │   ├── Navbar.jsx          # Sticky top navigation + mobile drawer
-    │   ├── Hero.jsx            # Home hero section with CTAs and stats
+    │   ├── Navbar.jsx          # Sticky top navigation + mobile drawer (Enrol Now opens LeadForm)
+    │   ├── Hero.jsx            # Home hero section (primary CTA opens LeadForm)
+    │   ├── LeadForm.jsx        # 11-step lead capture modal + LeadFormProvider / useLeadForm()
     │   ├── MemberFaces.jsx     # Transformation results horizontal carousel + chips
     │   ├── Founder.jsx         # Coach Abhi bio, quote, and stats
     │   ├── Certifications.jsx  # Certifications marquee/grid
@@ -99,7 +106,7 @@ npm run preview
     │   ├── FAQ.jsx             # Shared accordion FAQ (used on Home and GroupClasses)
     │   ├── HowItWorks.jsx      # 4-step process cards
     │   ├── Community.jsx       # Community section (currently commented out in Home.jsx)
-    │   ├── FinalCTA.jsx        # Bottom WhatsApp CTA band on Home
+    │   ├── FinalCTA.jsx        # Bottom CTA band on Home (opens LeadForm)
     │   ├── Footer.jsx          # Global dark footer
     │   ├── FloatingWhatsApp.jsx# Persistent bottom-right WhatsApp bubble
     │   ├── StatNumber.jsx      # Animated numeric display component
@@ -111,11 +118,16 @@ npm run preview
     │   ├── Team.jsx            # Coaches & nutrition team (/team)
     │   ├── FAQPage.jsx         # Standalone FAQ page (/faq)
     │   ├── FitmomProgram.jsx   # Embedded FITMOM Program PDF viewer (/fitmom-program)
+    │   ├── FreeGuide.jsx       # Free 7-day core starter guide lead magnet (/free-guide)
+    │   ├── ThankYouCall.jsx    # Qualified lead Calendly booking page (/thank-you-call)
+    │   ├── ThankYouGuide.jsx   # Guide download / wait-for-clearance page (/thank-you-guide)
     │   ├── Enroll.jsx          # Step 1 of 2 checkout/registration (/enroll)
     │   ├── Payment.jsx         # Step 2 of 2 UPI/QR/Bank + UTR confirmation (/payment)
     │   └── Success.jsx         # Enrollment confirmation & WhatsApp next step (/success)
-    └── styles/                 # Component and page stylesheets (26 CSS files)
+    └── styles/                 # Component and page stylesheets (28 CSS files)
         ├── index.css           # Global CSS variables, typography, base utilities
+        ├── LeadForm.css        # 11-step lead modal styles (mobile full-screen, desktop modal)
+        ├── LeadPages.css       # Shared styles for /thank-you-call, /thank-you-guide, /free-guide
         ├── GroupClasses.css    # Styles for GroupClasses.jsx
         └── ...                 # Per-component CSS (BookingModal.css & LandingPage.css are leftovers)
 ```
@@ -135,6 +147,9 @@ npm run preview
 | `/enroll` | [`src/pages/Enroll.jsx`](./src/pages/Enroll.jsx) | Step 1 of 2 form (Coach Sneha challenge checkout when `?coach=sneha`, otherwise Abhi registration) |
 | `/payment` | [`src/pages/Payment.jsx`](./src/pages/Payment.jsx) | Step 2 of 2 UPI / QR / Bank transfer details + UTR submission |
 | `/success` | [`src/pages/Success.jsx`](./src/pages/Success.jsx) | Confirmation screen + WhatsApp community / contact link |
+| `/free-guide` | [`src/pages/FreeGuide.jsx`](./src/pages/FreeGuide.jsx) | Free 7-day core starter guide lead magnet form + download CTA (not in Navbar) |
+| `/thank-you-call` | [`src/pages/ThankYouCall.jsx`](./src/pages/ThankYouCall.jsx) | Qualified lead page with inline Calendly booking embed (not in Navbar) |
+| `/thank-you-guide` | [`src/pages/ThankYouGuide.jsx`](./src/pages/ThankYouGuide.jsx) | Free guide thank-you page; shows clearance notice if `?reason=wait` (not in Navbar) |
 
 > **Note on unrouted links:** `footerData.programs` in `src/data/siteData.js` links to `/mothers-program`, and `Enroll.jsx` mentions `/privacy`, `/terms`, and `/refund`. None of these 4 routes are currently registered in `src/App.jsx`.
 
@@ -237,16 +252,40 @@ Defined in [`src/styles/index.css`](./src/styles/index.css) and loaded with Goog
 - **Phone / WhatsApp Number:** `+91 98334 22053` -> `https://wa.me/919833422053`
 - **Defined in:** `src/data/siteData.js` (`siteConfig.whatsapp`, `groupClassesData.form.whatsapp`, `footerData.social.whatsapp`, `paymentConfig.phone`).
 
+### Home CTAs & 11-Step Lead Capture Flow
+1. **Buttons Opening `LeadForm` (`openLeadForm()` from [`src/components/LeadForm.jsx`](./src/components/LeadForm.jsx)):**
+   - `Navbar.jsx`: Desktop `Enrol Now` and Mobile drawer `Enrol Now`
+   - `Hero.jsx`: Primary CTA (`Start Your Transformation`)
+   - `FinalCTA.jsx`: Bottom CTA (`Book My Free Call`)
+   - `FreeGuide.jsx`: Post-download CTA (`Book your free 15-minute assessment`)
+   *(Left untouched: `FloatingWhatsApp.jsx`, `Programs.jsx` program cards & WhatsApp CTA, and `GroupClasses.jsx` + its registration flow.)*
+2. **UTM Capture ([`src/lib/utm.js`](./src/lib/utm.js)):**
+   - On app load, reads `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` from URL query params and saves any missing ones in `sessionStorage` without overwriting existing session values. `getUtm()` returns all 4 keys using `"direct"` for missing values.
+3. **11-Step Modal ([`src/components/LeadForm.jsx`](./src/components/LeadForm.jsx)):**
+   - Full-screen modal on mobile, centered modal on desktop, with progress bar, Back/Next buttons, required validation, country-code phone selector (`+91` default, digits-only check), email format check, and choice cards that auto-advance on tap.
+4. **Qualification & Submit Logic ([`src/lib/submitLead.js`](./src/lib/submitLead.js)):**
+   - **Qualification Rule:**
+     ```js
+     qualified = (stage !== 'Under 6 weeks') && (invest !== 'Not right now')
+     ```
+   - Sends `POST` (`mode: 'no-cors'`, `Content-Type: text/plain;charset=utf-8`) to `LEAD_WEBHOOK_URL` from [`src/config/leadConfig.js`](./src/config/leadConfig.js) **only if non-empty**; errors or empty URL never block the user.
+   - Stores `lead_name`, `lead_email`, `lead_qualified`, `lead_stage` in `sessionStorage` and calls guarded `window.fbq && window.fbq('track', 'Lead')`.
+   - **Routing:**
+     - `stage === 'Under 6 weeks'` → `/thank-you-guide?reason=wait`
+     - `qualified === true` → `/thank-you-call` (loads `assets.calendly.com/assets/external/widget.js` dynamically, embeds `CALENDLY_URL` with `hide_gdpr_banner=1`, prefilled `name` & `email`, and fires `fbq('track', 'Schedule')` on `calendly.event_scheduled`)
+     - Otherwise → `/thank-you-guide` (shows `Download your free guide` from `GUIDE_URL`, plus `Join our WhatsApp community` when `WHATSAPP_COMMUNITY_URL` is non-empty)
+5. **Free Guide Page (`/free-guide`, [`src/pages/FreeGuide.jsx`](./src/pages/FreeGuide.jsx)):**
+   - Captures Full name, WhatsApp number, Email, and Months postpartum; calls `submitLead(..., { source: 'Lead magnet', offer: 'Free guide only', formType: 'guide' })`, calls `window.fbq && window.fbq('track', 'CompleteRegistration')`, triggers guide download on the same page, and offers a button calling `openLeadForm()`.
+
 ### Buttons Opening WhatsApp & Custom Messages
-- `Hero.jsx` ("Talk to Abhi on WhatsApp"), `Programs.jsx` ("Chat with Abhi — Get a Recommendation"), `FinalCTA.jsx` ("Book My Free Call"), `FloatingWhatsApp.jsx`, `Footer.jsx`, and `Pricing.jsx` ("Ask a Question") open `https://wa.me/919833422053`.
+- `Hero.jsx` ("Talk to Abhi on WhatsApp"), `Programs.jsx` ("Chat with Abhi — Get a Recommendation"), `FloatingWhatsApp.jsx`, `Footer.jsx`, and `Pricing.jsx` ("Ask a Question") open `https://wa.me/919833422053`.
 - `Programs.jsx` plan `Enrol Now` buttons open:
   `https://wa.me/919833422053?text=Hi Abhi! I'm interested in the ${categoryTitle} - ${plan.duration} plan (${plan.price}). Can you share more details?`
 - `Pricing.jsx` trial CTA opens:
   `https://wa.me/919833422053?text=Hi Abhi! I'd like to book a trial session for ₹750.`
 
-### Registration & Payment Flow (`Step 1 of 2` -> `Step 2 of 2`)
+### Group Classes Registration & Payment Flow (`Step 1 of 2` -> `Step 2 of 2`)
 1. **Entry:**
-   - Home Hero / Navbar / Announcement Bar `Enrol Now` buttons smooth-scroll to `#programs`.
    - `/pricing` plan `Enrol Now` buttons link to `/enroll?program=...`.
    - `/group-classes` CTAs link to `/enroll?program=group-challenge&coach=sneha`.
 2. **Step 1 (`/enroll`, `src/pages/Enroll.jsx`):**
@@ -258,21 +297,21 @@ Defined in [`src/styles/index.css`](./src/styles/index.css) and loaded with Goog
 4. **Confirmation (`/success`, `src/pages/Success.jsx`):**
    - Reads `abhiSuccessData` from `localStorage` and shows WhatsApp next-step button (`WHATSAPP_COMMUNITY_URL` is currently `''`, so it falls back to `https://wa.me/919833422053`).
 
-> **Important Storage Note:** **No Google Sheet, Telegram bot, database, or backend API is connected anywhere in this project.** All checkout data stays only in the visitor's browser `localStorage` and pre-filled WhatsApp links.
+> **Important Storage Note:** Lead form submissions post to `VITE_LEAD_WEBHOOK_URL` when configured, and otherwise keep lead/checkout state only in browser storage (`sessionStorage` / `localStorage`) and WhatsApp links. No Google Sheet, Telegram bot, or database is currently wired in `.env` (`VITE_LEAD_WEBHOOK_URL=` is empty).
 
 ---
 
 ## Environment Variables
 
-Template in [`.env.example`](./.env.example):
+All external links and webhook URLs are read in [`src/config/leadConfig.js`](./src/config/leadConfig.js) via `import.meta.env.*` (template in [`.env.example`](./.env.example), real local values in gitignored `.env`). When deploying, **add the same variables in Vercel → Settings → Environment Variables**.
 
-```env
-VITE_CALENDLY_URL=your_calendly_url_here
-```
-
-- A gitignored `.env` file exists locally with `VITE_CALENDLY_URL`.
-- **Code status:** `VITE_CALENDLY_URL` is currently **not referenced** in active `src/` components or pages.
-- No Google Sheets, Telegram, or API keys/tokens exist in the repository.
+| Variable | What It Is | Where To Change It |
+| --- | --- | --- |
+| `VITE_MAIN_SITE_URL` | Base URL of main website (`https://coachabhi.vercel.app`) | `.env` locally + Vercel Env Vars (`leadConfig.js` has fallback) |
+| `VITE_CALENDLY_URL` | Calendly scheduling link embedded on `/thank-you-call` | `.env` locally + Vercel Env Vars (`leadConfig.js` has fallback) |
+| `VITE_GUIDE_URL` | Free 7-day starter guide download link | `.env` locally + Vercel Env Vars (`leadConfig.js` has fallback) |
+| `VITE_WHATSAPP_COMMUNITY_URL` | Optional WhatsApp community invite link (button hidden when empty) | `.env` locally + Vercel Env Vars |
+| `VITE_LEAD_WEBHOOK_URL` | Optional POST webhook URL (e.g. Google Apps Script); skipped when empty (no fallback) | `.env` locally + Vercel Env Vars |
 
 ---
 
@@ -280,11 +319,12 @@ VITE_CALENDLY_URL=your_calendly_url_here
 
 | Task | Status | Notes |
 | --- | --- | --- |
-| Lead form with qualification | `not started` | Current `/enroll` collects checkout/batch info only; no qualification funnel logic or backend submission |
-| Google Sheet lead storage | `not started` | No Google Sheets / Apps Script integration exists in `src/` or `pricing-page/` |
-| Telegram alerts | `not started` | No Telegram webhook/bot calls exist anywhere in the codebase |
-| UTM tracking | `not started` | Only `program` and `coach` URL query params are read in `Enroll.jsx`/`Success.jsx`; no `utm_*` capture |
-| Free guide opt-in page | `not started` | `/fitmom-program` displays a direct Google Drive PDF viewer without lead capture |
-| Meta Pixel | `not started` | No `fbq` / Meta Pixel script in `index.html` or `src/` |
-| Official Sneha WhatsApp Community URL | `not started` | `WHATSAPP_COMMUNITY_URL` at line 22 of `src/pages/Success.jsx` is still `''` |
+| Lead form with qualification | `done` | 11-step `LeadForm` modal + `submitLead` qualification rule implemented |
+| Google Sheet / webhook integration | `not started (ready via env)` | Frontend `POST` is built in `submitLead.js`; set `VITE_LEAD_WEBHOOK_URL` when Apps Script/webhook URL is ready |
+| Telegram alerts | `not started` | Handled downstream of `VITE_LEAD_WEBHOOK_URL` (no direct Telegram call in frontend) |
+| UTM tracking | `done` | Implemented in `src/lib/utm.js` (`sessionStorage`, `"direct"` fallback) |
+| Free guide opt-in page | `done` | Implemented at `/free-guide` (`src/pages/FreeGuide.jsx`) |
+| Thank-you call & guide pages | `done` | Implemented at `/thank-you-call` & `/thank-you-guide` |
+| Meta Pixel | `not started (guarded hooks ready)` | `window.fbq` guarded `Lead`, `Schedule`, and `CompleteRegistration` calls added; base Pixel script not installed yet |
+| Official Sneha WhatsApp Community URL | `not started` | `WHATSAPP_COMMUNITY_URL` at line 22 of `src/pages/Success.jsx` is `''` and `VITE_WHATSAPP_COMMUNITY_URL` in `.env` is empty |
 | Missing footer/checkout routes & handover cleanup | `not started` | `/mothers-program`, `/privacy`, `/terms`, `/refund` routes are unmapped in `App.jsx`; leftover files (`HelloWorld.vue`, `LandingPage.css`, `BookingModal.css`) still exist |

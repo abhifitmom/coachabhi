@@ -3,17 +3,12 @@ import { ArrowRight, MessageCircle } from 'lucide-react';
 import { heroData, siteConfig } from '../data/siteData';
 import StatNumber from './StatNumber';
 import useScrollAnimation from '../hooks/useScrollAnimation';
+import { useLeadForm } from './LeadForm';
 import '../styles/Hero.css';
 
 const Hero = () => {
   const [ref, visible] = useScrollAnimation({ threshold: 0.1 });
-
-  const scrollToPrograms = () => {
-    const el = document.getElementById('programs');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const { openLeadForm } = useLeadForm();
 
   return (
     <section className="hero-section" id="home">
@@ -37,7 +32,7 @@ const Hero = () => {
           </div>
 
           <div className="hero__cta-group">
-            <button type="button" onClick={scrollToPrograms} className="btn btn-primary">
+            <button type="button" onClick={() => openLeadForm('Hero CTA')} className="btn btn-primary">
               {heroData.ctaPrimary} <ArrowRight size={18} />
             </button>
             <a
